@@ -1,0 +1,167 @@
+{
+  "network": "preprod",
+  "steps": {
+    "fund-test-wallets": {
+      "txHash": "afa21a808b76dfc43612af5b7d9cb8d0dcd8d8f38427b3b4daf54be9a83c3ed7",
+      "at": "2026-12-11T01:03:02.154Z"
+    },
+    "deploy-refscript": {
+      "txHash": "0ca99ea2abf137eefc516787bef3147de3b16c705fe82b85ab917ad05454b773",
+      "at": "2026-12-11T01:03:27.289Z"
+    },
+    "approve.post": {
+      "txHash": "6e943b43fe5e4decb2af8c2d3ad62007c4d65fd80c96d93ed9fd87a9f6488520",
+      "at": "2026-12-11T01:03:34.884Z"
+    },
+    "approve.submit": {
+      "txHash": "92d05e86398718ecc37c704058683bfcc4cf48c07e991e1cfa64ba6218a9c2a4",
+      "at": "2026-12-11T01:04:21.220Z"
+    },
+    "approve.approve": {
+      "txHash": "e2c7c1daac49987055d9c5406906759b2cdc18bf0775bb3a126ee5e9d313e031",
+      "at": "2026-12-11T01:04:54.203Z"
+    },
+    "autopay.post": {
+      "txHash": "0cc76b8c93304e8342b6a0619dad55d1ceceb25e0c08ae9880493e77be9c2e93",
+      "at": "2026-12-11T01:05:01.149Z"
+    },
+    "autopay.submit": {
+      "txHash": "fa539d5371673ec6caf396fcfbf22e97e84a2bcc2eeccf6c2ae7e19e9978aaea",
+      "at": "2026-12-11T01:06:55.361Z",
+      "note": "recovered after runner restart; submitted_at decoded from on-chain datum"
+    },
+    "autopay.autopay": {
+      "txHash": "87cfee466dbda38be4ede3865cb053bdab84e093901bf39cbce814389dca1297",
+      "at": "2026-12-11T01:08:23.147Z"
+    },
+    "cancel.post": {
+      "txHash": "516d63d3bad27971f406076aa746f612fa1463ded6227d510d58c2b871c8953c",
+      "at": "2026-12-11T01:08:49.824Z"
+    },
+    "cancel.cancel": {
+      "txHash": "f232f29dd9bb2d3d414bc66d24914eaea9dc2bc832db13f966445a9c3f1b8a67",
+      "at": "2026-12-11T01:08:59.299Z"
+    },
+    "reject.post": {
+      "txHash": "c959750cd5f81968906f81c10ee58fcda30540067ca439c57f117f75b738e328",
+      "at": "2026-12-11T01:09:31.663Z"
+    },
+    "reject.submit": {
+      "txHash": "2f12467c5a9b381b4c0605213fabc7f47b4a0c1e033d96e856935ab2e19e0fc7",
+      "at": "2026-12-11T01:10:18.673Z"
+    },
+    "reject.reject": {
+      "txHash": "217b71526e8db891aef5aa2ca48ada4b2792031012c0ddd105fec3baeec596b2",
+      "at": "2026-12-11T01:10:34.620Z"
+    },
+    "dispute.post": {
+      "txHash": "e06f68f1b6e95ff147198774a517a8ee02fafd9642556c43b31cbd449e5e4e31",
+      "at": "2026-12-11T01:10:55.665Z"
+    },
+    "dispute.submit": {
+      "txHash": "f6fa0a08403de16484528af5c8b909a400fa29bfb1a8dfb4b6e4dc82141c5dbe",
+      "at": "2026-12-11T01:11:18.190Z"
+    },
+    "dispute.dispute": {
+      "txHash": "cd31d32e6c02f118f4faeb89723272d7b7061c5d044f893dff0186cd937ac83a",
+      "at": "2026-12-11T01:11:28.266Z"
+    },
+    "dispute.resolve": {
+      "txHash": "29fd67689710b3c108ec538b08e4ed9c3a9906313b9d4a54de10469351cd180d",
+      "at": "2026-12-11T01:12:21.882Z"
+    }
+  },
+  "bounties": {
+    "approve": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "367fb45cc0274a46722c07375bc2fee04b5ba504333e45ddf885828587b3e600",
+        "workHashHex": null,
+        "submitDeadlineMs": 1796958207290,
+        "reviewWindowMs": 3600000,
+        "submittedAtMs": null,
+        "state": "Open",
+        "bountyIdHex": "832f40ebc7726cfab3cfdacfe36fc52c0ec75c31541b948b81d548c6109c4a08"
+      },
+      "escrowRef": "92d05e86398718ecc37c704058683bfcc4cf48c07e991e1cfa64ba6218a9c2a4#0",
+      "submittedAtMs": 1796951010000
+    },
+    "autopay": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "09718086120ce75f08018799970594b63b74744c8f5198ca3cf06aff81d3e1be",
+        "workHashHex": null,
+        "submitDeadlineMs": 1796958294204,
+        "reviewWindowMs": 90000,
+        "submittedAtMs": null,
+        "state": "Open",
+        "bountyIdHex": "02aae72bbb2f226cc6647e968dab893c9115980d36bd935b53d642d551bfee3f"
+      },
+      "escrowRef": "fa539d5371673ec6caf396fcfbf22e97e84a2bcc2eeccf6c2ae7e19e9978aaea#0",
+      "submittedAtMs": 1796951097000
+    },
+    "cancel": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "54d15abbf1ceab94881c7c89559ffafaaeb92f984e39eea5fb840bc2432e4bc0",
+        "workHashHex": null,
+        "submitDeadlineMs": 1796958503148,
+        "reviewWindowMs": 3600000,
+        "submittedAtMs": null,
+        "state": "Open",
+        "bountyIdHex": "7d5ee44b0f3c96e8a55ec07e60ef6d8a86a2c261b9068a45916c8cb6d40ab9c4"
+      },
+      "escrowRef": "516d63d3bad27971f406076aa746f612fa1463ded6227d510d58c2b871c8953c#0"
+    },
+    "reject": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "3f13c471062ffdac5986ece03a8a5181c6f274bc93b3fa37dcf77f67af8ab189",
+        "workHashHex": null,
+        "submitDeadlineMs": 1796958539302,
+        "reviewWindowMs": 3600000,
+        "submittedAtMs": null,
+        "state": "Open",
+        "bountyIdHex": "3826c11a61993fd47010f577b3b63bb1af58916a1bc723381f37550a896df898"
+      },
+      "escrowRef": "2f12467c5a9b381b4c0605213fabc7f47b4a0c1e033d96e856935ab2e19e0fc7#0",
+      "submittedAtMs": 1796951368000
+    },
+    "dispute": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "24a0673a073c79e5eb53fb3c3b0fa5fae4bcc8b5d0600f60a7ea9567f718b8b6",
+        "workHashHex": null,
+        "submitDeadlineMs": 1796958634621,
+        "reviewWindowMs": 3600000,
+        "submittedAtMs": null,
+        "state": "Disputed",
+        "bountyIdHex": "638475e4f3585f297de48c9261a4bfa4f2b2b75e9c39ee08e81e9236578369c9"
+      },
+      "escrowRef": "cd31d32e6c02f118f4faeb89723272d7b7061c5d044f893dff0186cd937ac83a#0",
+      "submittedAtMs": 1796951451000
+    }
+  },
+  "scriptHash": "2079e986ac6f9bdb0f181bf342e05766e0bdbd6bd9117a4bb3009fb8",
+  "scriptAddress": "addr_test1wqs8n6vx43hehkc0rqdlxshq2anwp0dad0v3z7jtkvqflwq03k47y",
+  "wallets": {
+    "poster": "addr_test1qphsp06ktsnpvg4e7ch0rw5zpewgpunkgzuvh2wmfvthanzzlayscfq4f05axdqu86s66k6f4upw474sl2ktdv0caxeq00d8wc",
+    "worker": "addr_test1qzvu4ltkd4esf5zw877t6sqtxydvtzlx6qraa3wsfduytnhpufn69mhrm6ea06n7pmjr5xqnsw3nqr24evyxl736qcsqnapzf9",
+    "arbiter": "addr_test1qzx7a2sfs50fw4artrczhjnghrey728tsvfunagfqxemgwzjyurgphn6p0vap3an86pcv4zu2tv9qr8egj4cptv4x8qs3nk0cd"
+  }
+}

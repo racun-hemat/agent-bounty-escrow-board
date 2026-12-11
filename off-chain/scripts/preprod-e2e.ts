@@ -24,6 +24,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  generateMnemonic,
   KoiosProvider,
   MeshWallet,
   output,
@@ -91,8 +92,8 @@ function testWalletMnemonics(): { worker: string[]; arbiter: string[] } {
     return JSON.parse(readFileSync(TEST_WALLETS_PATH, "utf8"));
   }
   const created = {
-    worker: MeshWallet.generateMnemonic(),
-    arbiter: MeshWallet.generateMnemonic(),
+    worker: generateMnemonic().split(/\s+/),
+    arbiter: generateMnemonic().split(/\s+/),
   };
   mkdirSync(WALLET_DIR, { recursive: true });
   writeFileSync(TEST_WALLETS_PATH, JSON.stringify(created, null, 2));
@@ -277,10 +278,13 @@ async function main(): Promise<void> {
   if (!state.steps["autopay.autopay"]) {
     const submitted = liveDatum("autopay");
     const deadline = (submitted.submittedAtMs ?? 0) + submitted.reviewWindowMs;
-    const waitMs = deadline + 15_000 - Date.now();
-    if (waitMs > 0) {
-      console.log(`waiting ${Math.ceil(waitMs / 1000)}s for the review window to lapse (poster silent)`);
-      await sleep(waitMs);
+    // Wait on chain time, not wall clock: the validator reads the validity
+    // lower bound, and the tip can lag the local clock.
+    for (;;) {
+      const tip = await client.chainTip();
+      if (tip.timeMs > deadline + 10_000) break;
+      console.log(`waiting for review window to lapse: chain ${new Date(tip.timeMs).toISOString()} <= deadline ${new Date(deadline).toISOString()}`);
+      await sleep(10_000);
     }
     await runStep("autopay.autopay", async () =>
       client.autoPay(worker, await escrowUtxo("autopay"), liveDatum("autopay")),
