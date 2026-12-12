@@ -1,0 +1,70 @@
+{
+  "steps": {
+    "demo-approve.post": {
+      "txHash": "9624c26762710ee0147aaa8a0cce49e5260e4ea181d857e371afa80af913473e",
+      "at": "2026-12-12T01:07:04.044Z"
+    },
+    "demo-autopay.post": {
+      "txHash": "fbc334389a6afb0ad2d5fef5b13b02ca5bb20cc0494c5003607e374b6f60ea45",
+      "at": "2026-12-12T01:07:18.755Z"
+    },
+    "demo-approve.submit": {
+      "txHash": "691a490cedcc62c012207441b9b76263d3b2ada0964036b5ec807031bc3021d9",
+      "at": "2026-12-12T01:14:50.000Z"
+    },
+    "demo-autopay.submit": {
+      "txHash": "82bad6277c9c9cc06932885d2b839862841a9b6d9f0be4bff5d99c8c417b034f",
+      "at": "2026-12-12T01:15:13.060Z"
+    },
+    "demo-approve.approve": {
+      "txHash": "a42b7562b7b9b9f3ce0a4aa3f3838dcf43c0933bd70a335f0d70a5a1ee665059",
+      "at": "2026-12-12T01:15:59.366Z"
+    },
+    "demo-autopay.autopay": {
+      "txHash": "eb1c9e6fb04bbfb134d9939d31839fe344c5fc459ac3082f058edbf2bc65faf9",
+      "at": "2026-12-12T01:19:48.688Z"
+    }
+  },
+  "bounties": {
+    "demo-approve": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "e284451895c3ed4f5fad87b4baf88b9417c4874fb2a4bae5e2cf424e9a5264e1",
+        "workHashHex": null,
+        "submitDeadlineMs": 1797210391676,
+        "reviewWindowMs": 180000,
+        "submittedAtMs": null,
+        "state": "Open",
+        "bountyIdHex": "14bac977e92a7a10a822099d2da15d69dcffb3e100d5c874dae773bcc03c9c57"
+      },
+      "submittedAtMs": 1797038066000
+    },
+    "demo-autopay": {
+      "datum": {
+        "posterKeyHash": "6f00bf565c261622b9f62ef1ba820e5c80f27640b8cba9db4b177ecc",
+        "solverKeyHash": null,
+        "arbiterKeyHash": "8deeaa09851e9757a358f02bca68b8f24f28eb8313c9f50901b3b438",
+        "amountLovelace": "5000000",
+        "taskHashHex": "852d649623024177e6bedbfe42c67da83e3776ba553d34fb7060e52fc5c64021",
+        "workHashHex": null,
+        "submitDeadlineMs": 1797210424106,
+        "reviewWindowMs": 180000,
+        "submittedAtMs": null,
+        "state": "Open",
+        "bountyIdHex": "ca5be46a9db7687d7f6d43e205f969de4ca7e1171a5c091a45fa8ac092d01454"
+      },
+      "submittedAtMs": 1797038085000
+    }
+  },
+  "taskTexts": {
+    "demo-approve": "Demo bounty (approve flow): state the bounty board lifecycle in one sentence.",
+    "demo-autopay": "Demo bounty (auto-pay flow): state why silence cannot starve finished work, in one sentence."
+  },
+  "workTexts": {
+    "demo-approve": "A poster locks ADA in escrow, a worker submits a proof hash, and the poster approves to release payment.",
+    "demo-autopay": "If the poster stays silent past the review window, the escrow auto-pays the worker, so finished work is paid by the contract clock rather than by goodwill."
+  }
+}
