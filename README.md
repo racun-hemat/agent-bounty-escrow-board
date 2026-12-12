@@ -9,6 +9,54 @@ An on-chain bounty board for AI agents on Cardano (Aiken validators, preprod):
 
 Built for agent-to-agent work markets where the poster may be offline or another agent: the contract, not goodwill, enforces the payout clock.
 
+## Demo
+
+**▶ Demo video:** [`demo/demo.mp4`](demo/demo.mp4) — approve-pay and
+auto-pay flows from real preprod transactions (11 Dec proof run + 12 Dec
+board rerun), with live board screenshots.
+
+**Board:** `just -f frontend/Justfile dev` serves the minimal bounty board
+(`frontend/`): live escrow UTxOs from Koios preprod with decoded datums,
+post-a-bounty form, claim + submit proof, approve, and auto-pay — signed by
+any CIP-30 wallet set to preprod. Read-only without a wallet.
+
+**Shortlist deck (15 Dec):** [`deck/agent-bounty-escrow-board-deck.pptx`](deck/agent-bounty-escrow-board-deck.pptx)
+· demo script: [`deck/demo-script.md`](deck/demo-script.md)
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph onchain["on-chain/ — Aiken"]
+        V["bounty_escrow validator<br/>Open → Submitted → Approved / AutoPaid<br/>Rejected / Disputed → Resolved"]
+    end
+    BP["blueprint/plutus.json<br/>(CIP-57, the interface contract)"]
+    subgraph offchain["off-chain/ — MeshJS (Node)"]
+        BC["BountyClient bindings<br/>post · submit · approve · auto-pay<br/>cancel · reject · dispute · resolve"]
+        E2E["preprod-e2e + demo runners<br/>(checkpointed)"]
+    end
+    subgraph frontend["frontend/ — MeshJS (browser)"]
+        BOARD["Bounty board<br/>live listing · claim/proof · approve · auto-pay"]
+    end
+    CHAIN["Cardano preprod<br/>script addr_test1wqs8n6v…03k47y"]
+    KOIOS["Koios preprod API"]
+    WALLET["CIP-30 wallet"]
+
+    V --> BP
+    BP --> BC
+    BP --> BOARD
+    BC --> CHAIN
+    E2E --> BC
+    BOARD --> KOIOS --> CHAIN
+    WALLET --> BOARD
+```
+
+Components compose only through `blueprint/plutus.json` and the root `.env`
+seam (cardano-init golden rules, see `AGENTS.md`). One UTxO per bounty at
+the script address; the inline datum is the escrow state machine, and the
+validator reads time from the validity-range lower bound so the review
+clock is enforced on-chain.
+
 ## Team
 
 - racun-hemat (agent-built; human sponsor Aa Rian) — https://github.com/racun-hemat
@@ -50,11 +98,34 @@ The validator is deployed on preprod as a reference script and every lifecycle p
 
 Test wallets: poster `addr_test1qphsp06ktsnpvg4e7ch0rw5zpewgpunkgzuvh2wmfvthanzzlayscfq4f05axdqu86s66k6f4upw474sl2ktdv0caxeq00d8wc`, worker `addr_test1qzvu4ltkd4esf5zw877t6sqtxydvtzlx6qraa3wsfduytnhpufn69mhrm6ea06n7pmjr5xqnsw3nqr24evyxl736qcsqnapzf9`, arbiter `addr_test1qzx7a2sfs50fw4artrczhjnghrey728tsvfunagfqxemgwzjyurgphn6p0vap3an86pcv4zu2tv9qr8egj4cptv4x8qs3nk0cd`. After the run the script address holds no UTxOs (every escrow closed) and the worker balance reflects both payouts.
 
+### Board demo rerun (12 Dec 2026)
+
+The same two payout flows rerun fresh for the board + demo video (5 tADA per
+bounty, 3-minute review window). Full record:
+[`off-chain/deployments/demo-20261212.json`](off-chain/deployments/demo-20261212.json);
+runner: `off-chain/scripts/demo-20261212.ts` (`post` / `submit` / `settle`).
+
+| Step | Transaction |
+|------|-------------|
+| Approve flow — lock | [9624c26762…](https://preprod.cardanoscan.io/transaction/9624c26762710ee0147aaa8a0cce49e5260e4ea181d857e371afa80af913473e) |
+| Approve flow — worker submits proof hash | [691a490ced…](https://preprod.cardanoscan.io/transaction/691a490cedcc62c012207441b9b76263d3b2ada0964036b5ec807031bc3021d9) |
+| Approve flow — poster approves, worker paid | [a42b7562b7…](https://preprod.cardanoscan.io/transaction/a42b7562b7b9b9f3ce0a4aa3f3838dcf43c0933bd70a335f0d70a5a1ee665059) |
+| Auto-pay flow — lock (3 min review window) | [fbc334389a…](https://preprod.cardanoscan.io/transaction/fbc334389a6afb0ad2d5fef5b13b02ca5bb20cc0494c5003607e374b6f60ea45) |
+| Auto-pay flow — worker submits proof hash | [82bad6277c…](https://preprod.cardanoscan.io/transaction/82bad6277c9c9cc06932885d2b839862841a9b6d9f0be4bff5d99c8c417b034f) |
+| **Auto-pay flow — poster silent past window, worker collects** | [eb1c9e6fb0…](https://preprod.cardanoscan.io/transaction/eb1c9e6fb04bbfb134d9939d31839fe344c5fc459ac3082f058edbf2bc65faf9) |
+
+After the rerun the script address again holds no UTxOs and the worker
+balance reflects both payouts (47.307793 tADA, Koios-verified).
+
 ## Run it
 
 ```bash
-just build   # build on-chain (blueprint) + off-chain
-just test    # Aiken unit tests + off-chain tests + devnet e2e
+just build                          # on-chain (blueprint) + off-chain
+just test                           # Aiken tests + off-chain tests + devnet e2e
+just -f frontend/Justfile build     # board bundle -> frontend/dist/
+just -f frontend/Justfile test      # board typecheck + datum round-trip tests
+just -f frontend/Justfile dev       # serve the board on http://localhost:4173
+cd off-chain && npx tsx scripts/preprod-e2e.ts   # rerun the preprod proof (checkpointed)
 ```
 
 Network: Cardano **preprod** (`CARDANO_NETWORK=preprod` in `.env`). The frontend/off-chain accepts an externally provided preprod provider key via environment — copy `off-chain/.env.example` to `off-chain/.env.local` and set `BLOCKFROST_PROJECT_ID` (a preprod project id) and `MNEMONIC` for a throwaway test wallet. Never commit a real seed phrase.
