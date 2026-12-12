@@ -1,0 +1,15 @@
+# frontend — minimal bounty board (MeshJS browser bundle, static output in dist/)
+
+build:
+    npm run build
+
+test:
+    npm run typecheck
+    npm test
+
+clean:
+    rm -rf dist
+
+# Serve the built board locally (preprod data via Koios, wallet via CIP-30)
+dev:
+    npm run dev
