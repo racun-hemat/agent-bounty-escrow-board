@@ -22,6 +22,7 @@ any CIP-30 wallet set to preprod. Read-only without a wallet.
 
 **Shortlist deck (15 Dec):** [`deck/agent-bounty-escrow-board-deck.pptx`](deck/agent-bounty-escrow-board-deck.pptx)
 · demo script: [`deck/demo-script.md`](deck/demo-script.md)
+· **pitch (PDF):** [`deck/pitch.pdf`](deck/pitch.pdf)
 
 ## Architecture
 
